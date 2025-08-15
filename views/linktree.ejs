@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LinkTree</title>
+    <link rel="stylesheet" href="/linktree.css">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>My LinkTree</h2>
+            <form action="/user/logout" method="POST" style="margin: 0;">
+                <button type="submit" style="padding: 0.5rem 1rem; background: #ff4d4f; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Logout</button>
+            </form>
+        </div>
+
+        <!-- Add Link Form -->
+        <form action="/linktree/add" method="POST">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="url" name="url" placeholder="Paste URL" required>
+            <button type="submit">Add Link</button>
+        </form>
+
+        <!-- Links Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>URL</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (links && links.length > 0) { %>
+                    <% links.forEach(link => { %>
+                        <tr>
+                            <td><%= link.name %></td>
+                            <td><a href="<%= link.url %>" target="_blank"><%= link.url %></a></td>
+                            <td>
+                                <form action="/linktree/delete/<%= link._id %>" method="POST" style="display:inline;">
+                                    <button type="submit" 
+                                            style="background:none;border:none;color:red;font-size:18px;cursor:pointer;" 
+                                            title="Delete">
+                                        🗑️
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="3" style="text-align:center;">No links added yet.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
